@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKEXTRACTS - Premium Multi-Platform Downloader</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-bg"></div>
+    <div class="glowing-orb-1"></div>
+    <div class="glowing-orb-2"></div>
+    
+    <div class="container">
+        <!-- FFmpeg Warning Banner -->
+        <div id="ffmpeg-warning" class="ffmpeg-warning-banner glass-card hidden">
+            <div class="warning-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </div>
+            <div class="warning-info">
+                <h4>FFmpeg Not Found on Server</h4>
+                <p>FFmpeg is required to merge high-quality video formats (e.g. 1080p, 1440p, 4K) and convert audio to MP3. The downloader will fall back to lower resolutions or native audio download forms if FFmpeg is missing.</p>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path>
+                        <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                    </svg>
+                </div>
+                <h1>AK<span>EXTRACTS</span></h1>
+            </div>
+            <p class="subtitle">Extract rich metadata and download from YouTube, Instagram, Facebook, & Snapchat</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace-grid">
+            <!-- Left Panel: Input controls -->
+            <section class="control-panel glass-card">
+                <div class="panel-header">
+                    <h2>Configuration</h2>
+                </div>
+
+                <!-- Input Type Tabs -->
+                <div class="tab-container">
+                    <button class="tab-btn active" id="tab-urls">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        Video URLs
+                    </button>
+                    <button class="tab-btn" id="tab-search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        Search YouTube
+                    </button>
+                </div>
+
+                <form id="extractor-form">
+                    <!-- URL Input Box -->
+                    <div class="form-group" id="group-urls">
+                        <label for="urls-input">Video URLs (YouTube, Instagram, Facebook, Snapchat)</label>
+                        <textarea id="urls-input" placeholder="e.g., https://www.youtube.com/watch?v=dQw4w9WgXcQ&#10;https://www.instagram.com/reel/C8C_sR5x5x5&#10;https://www.facebook.com/reel/12345678" rows="6"></textarea>
+                    </div>
+
+                    <!-- Search Input Box -->
+                    <div class="form-group hidden" id="group-search">
+                        <label for="search-input">Search Query</label>
+                        <input type="text" id="search-input" placeholder="e.g., Lofi Hip Hop Beats">
+                        
+                        <div class="max-results-container">
+                            <label for="max-results-input">Max Results: <span id="max-results-val">10</span></label>
+                            <input type="range" id="max-results-input" min="1" max="50" value="10">
+                        </div>
+                    </div>
+
+                    <!-- Extraction Mode -->
+                    <div class="form-group">
+                        <label for="mode-select">Extraction Method</label>
+                        <select id="mode-select">
+                            <option value="hybrid">Hybrid Mode (Auto-Fallback)</option>
+                            <option value="lib">yt-dlp Library Mode (No Key)</option>
+                            <option value="api">YouTube Data API Mode</option>
+                        </select>
+                        <small class="help-text">Hybrid uses API if key is set, otherwise falls back to Library.</small>
+                    </div>
+
+                    <!-- API Key (Collapsible/Hidden by default) -->
+                    <div class="form-group" id="api-key-group">
+                        <label for="api-key-input">YouTube Data API v3 Key (Optional)</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="api-key-input" placeholder="Enter API Key to use official API">
+                            <button type="button" class="toggle-password" id="toggle-api-key">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <small class="help-text">Leave blank to use preconfigured server key or yt-dlp.</small>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary" id="btn-extract">
+                        <span class="btn-loader hidden"></span>
+                        <span class="btn-text">Extract Metadata</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Panel: Output & Live Progress -->
+            <section class="results-panel">
+                <!-- Status/Progress Card -->
+                <div class="status-card glass-card hidden" id="status-card">
+                    <div class="status-header">
+                        <h3>Extraction Progress</h3>
+                        <span class="status-badge" id="job-status-badge">queued</span>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <div class="progress-meta">
+                            <span class="progress-text" id="progress-text">Preparing extraction...</span>
+                            <span class="progress-percent" id="progress-percent">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state glass-card" id="empty-state">
+                    <div class="empty-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </div>
+                    <h3>No Data Extracted Yet</h3>
+                    <p>Enter YouTube URLs or a search query in the left panel to scrape metadata.</p>
+                </div>
+
+                <!-- Results Output Grid -->
+                <div class="results-container hidden" id="results-container">
+                    <div class="results-header glass-card">
+                        <div class="results-title">
+                            <h3>Extracted Videos</h3>
+                            <span class="count-badge" id="extracted-count">0 Videos</span>
+                        </div>
+                    </div>
+
+                    <!-- Video Cards Grid -->
+                    <div class="video-grid" id="video-grid">
+                        <!-- Video cards will be injected here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Video Detail Modal -->
+    <div class="modal hidden" id="video-modal">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content glass-card">
+            <button class="modal-close" id="modal-close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="modal-body" id="modal-body">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

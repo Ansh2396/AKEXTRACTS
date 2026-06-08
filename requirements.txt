@@ -1,0 +1,7 @@
+google-api-python-client
+yt-dlp
+pandas
+openpyxl
+flask
+flask-cors
+python-dotenv
